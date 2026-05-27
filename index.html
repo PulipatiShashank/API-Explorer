@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="hero">
+    <h1>🌐 API Explorer</h1>
+    <p>Discover the world through free public APIs — no keys, no signup.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="weather" role="tab">☁️ Weather</button>
+    <button class="tab" data-tab="github" role="tab">🐙 GitHub</button>
+    <button class="tab" data-tab="pokemon" role="tab">🎮 Pokémon</button>
+    <button class="tab" data-tab="crypto" role="tab">💰 Crypto</button>
+    <button class="tab" data-tab="dog" role="tab">🐶 Dog Pics</button>
+    <button class="tab" data-tab="trivia" role="tab">🧠 Trivia</button>
+  </nav>
+
+  <main class="container">
+    <!-- Weather -->
+    <section id="weather" class="panel active">
+      <h2>Weather Lookup</h2>
+      <p class="desc">Powered by Open-Meteo — current conditions for any city.</p>
+      <form id="weather-form" class="search-bar">
+        <input type="text" id="weather-input" placeholder="Enter a city (e.g. London)" required />
+        <button type="submit">Search</button>
+      </form>
+      <div class="examples">
+        Try:
+        <button class="chip" data-target="weather-input" data-submit="weather-form">London</button>
+        <button class="chip" data-target="weather-input" data-submit="weather-form">Tokyo</button>
+        <button class="chip" data-target="weather-input" data-submit="weather-form">New York</button>
+        <button class="chip" data-target="weather-input" data-submit="weather-form">Mumbai</button>
+      </div>
+      <div id="weather-result" class="result"></div>
+    </section>
+
+    <!-- GitHub -->
+    <section id="github" class="panel">
+      <h2>GitHub Profile</h2>
+      <p class="desc">Look up any GitHub user's public profile.</p>
+      <form id="github-form" class="search-bar">
+        <input type="text" id="github-input" placeholder="GitHub username (e.g. torvalds)" required />
+        <button type="submit">Search</button>
+      </form>
+      <div class="examples">
+        Try:
+        <button class="chip" data-target="github-input" data-submit="github-form">torvalds</button>
+        <button class="chip" data-target="github-input" data-submit="github-form">gaearon</button>
+        <button class="chip" data-target="github-input" data-submit="github-form">octocat</button>
+        <button class="chip" data-target="github-input" data-submit="github-form">tj</button>
+      </div>
+      <div id="github-result" class="result"></div>
+    </section>
+
+    <!-- Pokemon -->
+    <section id="pokemon" class="panel">
+      <h2>Pokédex</h2>
+      <p class="desc">Search any Pokémon by name or ID via PokéAPI.</p>
+      <form id="pokemon-form" class="search-bar">
+        <input type="text" id="pokemon-input" placeholder="Pokémon name or ID (e.g. pikachu)" required />
+        <button type="submit">Search</button>
+      </form>
+      <div class="examples">
+        Try:
+        <button class="chip" data-target="pokemon-input" data-submit="pokemon-form">pikachu</button>
+        <button class="chip" data-target="pokemon-input" data-submit="pokemon-form">charizard</button>
+        <button class="chip" data-target="pokemon-input" data-submit="pokemon-form">mewtwo</button>
+        <button class="chip" data-target="pokemon-input" data-submit="pokemon-form">eevee</button>
+      </div>
+      <div id="pokemon-result" class="result"></div>
+    </section>
+
+    <!-- Crypto -->
+    <section id="crypto" class="panel">
+      <h2>Crypto Prices</h2>
+      <p class="desc">Live prices via CoinGecko — top coins in USD.</p>
+      <form id="crypto-form" class="search-bar">
+        <input type="text" id="crypto-input" placeholder="Coin id (e.g. bitcoin, ethereum)" required />
+        <button type="submit">Search</button>
+      </form>
+      <div class="examples">
+        Try:
+        <button class="chip" data-target="crypto-input" data-submit="crypto-form">bitcoin</button>
+        <button class="chip" data-target="crypto-input" data-submit="crypto-form">ethereum</button>
+        <button class="chip" data-target="crypto-input" data-submit="crypto-form">dogecoin</button>
+        <button class="chip" data-target="crypto-input" data-submit="crypto-form">solana</button>
+      </div>
+      <div id="crypto-result" class="result"></div>
+    </section>
+
+    <!-- Dog -->
+    <section id="dog" class="panel">
+      <h2>Random Dog</h2>
+      <p class="desc">Fetch a random dog photo from Dog CEO API.</p>
+      <div class="search-bar">
+        <button id="dog-btn" type="button">🎲 Fetch Random Dog</button>
+      </div>
+      <div id="dog-result" class="result"></div>
+    </section>
+
+    <!-- Trivia -->
+    <section id="trivia" class="panel">
+      <h2>Trivia Question</h2>
+      <p class="desc">Random multiple-choice trivia from OpenTDB.</p>
+      <div class="search-bar">
+        <button id="trivia-btn" type="button">🎲 New Question</button>
+      </div>
+      <div id="trivia-result" class="result"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with ❤️ using Open-Meteo · GitHub · PokéAPI · CoinGecko · Dog CEO · OpenTDB</p>
+    <p>Hosted free on GitHub Pages · <a href="https://github.com" target="_blank" rel="noopener">View source</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
